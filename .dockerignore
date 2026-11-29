@@ -1,0 +1,10 @@
+**
+!package.json
+!package-lock.json
+!index.html
+!src/
+!src/**
+!server/
+!server/**
+!scripts/
+!scripts/**

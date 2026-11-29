@@ -1,0 +1,263 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "forma-workbench",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-11-27",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "workers_dev": true,
+  "routes": [
+    {
+      "pattern": "app.ydx.life",
+      "custom_domain": true
+    }
+  ],
+  "preview_urls": false,
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": [
+      "/api",
+      "/api/*",
+      "/healthz"
+    ]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "forma-workbench",
+      "database_id": "fa566ed5-e60c-4be8-b0cd-c40ac8084cdf",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": {
+    "MODEL_PROVIDERS_JSON": {
+      "model91": {
+        "baseUrl": "https://www.91model.ai/v1",
+        "keyEnv": "MODEL_API_KEY_91MODEL"
+      }
+    },
+    "MODEL_CLASSIFIER_PROVIDER": "model91",
+    "MODEL_CLASSIFIER_MODEL": "deepseek-v4.1-flash",
+    "MODEL_CLASSIFIER_MAX_TOKENS": "384",
+    "MODEL_ENTRY_PROVIDER": "model91",
+    "MODEL_ENTRY_MODEL": "gemini-3.1-flash-lite",
+    "MODEL_ENTRY_MAX_TOKENS": "384",
+    "MODEL_TASK_ROUTES_JSON": {
+      "writing": {
+        "economy": [
+          {
+            "provider": "model91",
+            "model": "gemini-3.1-flash-lite"
+          },
+          {
+            "provider": "model91",
+            "model": "deepseek-v4.1-flash"
+          }
+        ],
+        "balanced": [
+          {
+            "provider": "model91",
+            "model": "gemini-3.1-flash-lite"
+          },
+          {
+            "provider": "model91",
+            "model": "deepseek-v4.1-flash"
+          }
+        ],
+        "quality": [
+          {
+            "provider": "model91",
+            "model": "gemini-3.1-flash-lite"
+          },
+          {
+            "provider": "model91",
+            "model": "deepseek-v4.1-flash"
+          }
+        ]
+      },
+      "planning": {
+        "economy": [
+          {
+            "provider": "model91",
+            "model": "deepseek-v4.1-flash"
+          },
+          {
+            "provider": "model91",
+            "model": "gemini-3.1-flash-lite"
+          }
+        ],
+        "balanced": [
+          {
+            "provider": "model91",
+            "model": "deepseek-v4.1-flash"
+          },
+          {
+            "provider": "model91",
+            "model": "gemini-3.1-flash-lite"
+          }
+        ],
+        "quality": [
+          {
+            "provider": "model91",
+            "model": "deepseek-v4.1-flash"
+          },
+          {
+            "provider": "model91",
+            "model": "gemini-3.1-flash-lite"
+          }
+        ]
+      },
+      "build": {
+        "economy": [
+          {
+            "provider": "model91",
+            "model": "gemini-3.1-flash-lite"
+          },
+          {
+            "provider": "model91",
+            "model": "deepseek-v4.1-flash"
+          }
+        ],
+        "balanced": [
+          {
+            "provider": "model91",
+            "model": "gemini-3.1-flash-lite"
+          },
+          {
+            "provider": "model91",
+            "model": "deepseek-v4.1-flash"
+          }
+        ],
+        "quality": [
+          {
+            "provider": "model91",
+            "model": "gemini-3.1-flash-lite"
+          },
+          {
+            "provider": "model91",
+            "model": "deepseek-v4.1-flash"
+          }
+        ]
+      },
+      "build_complex": {
+        "economy": [
+          {
+            "provider": "model91",
+            "model": "deepseek-v4.1-flash"
+          },
+          {
+            "provider": "model91",
+            "model": "gemini-3.1-flash-lite"
+          }
+        ],
+        "balanced": [
+          {
+            "provider": "model91",
+            "model": "deepseek-v4.1-flash"
+          },
+          {
+            "provider": "model91",
+            "model": "gemini-3.1-flash-lite"
+          }
+        ],
+        "quality": [
+          {
+            "provider": "model91",
+            "model": "deepseek-v4.1-flash"
+          },
+          {
+            "provider": "model91",
+            "model": "gemini-3.1-flash-lite"
+          }
+        ]
+      },
+      "revision": {
+        "economy": [
+          {
+            "provider": "model91",
+            "model": "gemini-3.1-flash-lite"
+          },
+          {
+            "provider": "model91",
+            "model": "deepseek-v4.1-flash"
+          }
+        ],
+        "balanced": [
+          {
+            "provider": "model91",
+            "model": "gemini-3.1-flash-lite"
+          },
+          {
+            "provider": "model91",
+            "model": "deepseek-v4.1-flash"
+          }
+        ],
+        "quality": [
+          {
+            "provider": "model91",
+            "model": "gemini-3.1-flash-lite"
+          },
+          {
+            "provider": "model91",
+            "model": "deepseek-v4.1-flash"
+          }
+        ]
+      },
+      "revision_complex": {
+        "economy": [
+          {
+            "provider": "model91",
+            "model": "deepseek-v4.1-flash"
+          },
+          {
+            "provider": "model91",
+            "model": "gemini-3.1-flash-lite"
+          }
+        ],
+        "balanced": [
+          {
+            "provider": "model91",
+            "model": "deepseek-v4.1-flash"
+          },
+          {
+            "provider": "model91",
+            "model": "gemini-3.1-flash-lite"
+          }
+        ],
+        "quality": [
+          {
+            "provider": "model91",
+            "model": "deepseek-v4.1-flash"
+          },
+          {
+            "provider": "model91",
+            "model": "gemini-3.1-flash-lite"
+          }
+        ]
+      }
+    },
+    "IMAGE_MODEL_ID": "gemini-3.1-flash-image",
+    "MODEL_MAX_OUTPUT_TOKENS": "12000",
+    "MODEL_MAX_ATTEMPTS": "2",
+    "MODEL_TIMEOUT_MS": "120000",
+    "MODEL_GENERATION_TIMEOUT_MS": "240000",
+    "MODEL_DAILY_BUDGET": "0",
+    "MODEL_TOTAL_BUDGET": "0",
+    "MODEL_CONCURRENCY": "0",
+    "VISITOR_REQUESTS_PER_10_MINUTES": "0",
+    "SECURE_COOKIES": "1"
+  },
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true,
+      "invocation_logs": false
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 0.05
+    }
+  }
+}

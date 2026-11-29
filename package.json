@@ -1,0 +1,32 @@
+{
+  "name": "forma-workbench",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env --watch server/index.js --dev",
+    "build": "vite build",
+    "start": "node --env-file-if-exists=.env server/index.js",
+    "test": "node --test",
+    "models": "node --env-file-if-exists=.env scripts/models.js",
+    "dev:worker": "npm run build && wrangler dev",
+    "deploy:worker": "npm run build && wrangler deploy"
+  },
+  "dependencies": {
+    "acorn": "8.19.0",
+    "express": "^5.3.0",
+    "lucide-react": "^0.577.0",
+    "parse5": "^8.0.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1"
+  },
+  "devDependencies": {
+    "vite": "^8.4.0",
+    "wrangler": "^4.168.0"
+  }
+}

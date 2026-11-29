@@ -1,0 +1,4 @@
+{$DEMO_DOMAIN} {
+  encode gzip zstd
+  reverse_proxy app:4173
+}
